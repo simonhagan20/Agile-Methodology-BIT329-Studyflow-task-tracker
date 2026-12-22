@@ -7,7 +7,7 @@ A repository purpose-built for a group work assignment
 | Member 1 (Backlog Lead) | Simon Kweku Hagan| BC/ITS/24/270 | simonhagan20 |
 | Member 2 (Planning Lead) | David Mensah| BC/ITS/24/267 | davemen315@gmail.com |
 | Member 3 (Flow & Metrics Lead) | OKYERE ANKOMAH JULIUS | BC/ITS/24/164 | Ankomah959Julius |
-| Member 4 (Analysis & PDF Editor) | TBD | TBD | TBD |
+| Member 4 (Analysis & PDF Editor) | KINGSLEY OTU TETTEH-BIO | BC/ITS/24/182 | tettehbio |
 
 ## Kanban Workflow & WIP Limits
 We track work on a 5-column GitHub Projects board using a pull rule ("stop starting, start finishing") and log exact timestamps when moving cards.
