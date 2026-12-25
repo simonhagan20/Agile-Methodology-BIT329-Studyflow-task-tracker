@@ -10,21 +10,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --outer:#e8eef7;
+  --outer:linear-gradient(135deg,#fffbeb 0%,#fef3c7 55%,#eff6ff 100%);
   --shell:#ffffff;
-  --panel:#f7f9fc;
-  --ice:#edf2f9;
-  --ink:#1f2937;
-  --slate:#2c384e;
-  --muted:#8a94a6;
-  --line:#e8edf4;
+  --panel:#fffdf7;
+  --ice:#fef3c7;
+  --ink:#1e293b;
+  --slate:#1e3a8a;
+  --gold:#f59e0b;
+  --gold-bright:#facc15;
+  --muted:#64748b;
+  --line:#ece8dc;
   --pink-soft:#fef2f2;--pink-ink:#dc2626;
   --green-soft:#ecfdf5;--green-ink:#059669;
   --blue-soft:#eff6ff;--blue-ink:#1d4ed8;
   --orange-soft:#fff7ed;--orange-ink:#c2410c;
   --purple-soft:#f3e8ff;--purple-ink:#7e22ce;
-  --shadow-shell:0 24px 60px rgba(31,41,55,.08);
-  --shadow-card:0 4px 18px rgba(31,41,55,.04);
+  --shadow-shell:0 24px 60px rgba(30,58,138,.11);
+  --shadow-card:0 4px 18px rgba(245,158,11,.08);
 }
 *{box-sizing:border-box}
 html{scrollbar-gutter:stable}
@@ -33,26 +35,26 @@ h1,h2,.brand,.auth-title{font-family:'Plus Jakarta Sans','Inter',sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 
-/* Auth Screen (harmonized with StudyFlow system palette) */
+/* Auth Screen (Golden Yellow & Deep Navy) */
 .auth-screen{min-height:100vh;display:none;flex-direction:column;align-items:center;background:var(--outer);position:relative;overflow-x:hidden;padding:0 16px 40px}
 .auth-screen.show{display:flex}
 .auth-hero{position:absolute;top:0;left:0;right:0;height:330px;background:url("assets/login-hero.jpg") center 28%/cover no-repeat;z-index:0}
-.auth-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(232,238,247,.18) 0%,rgba(232,238,247,.72) 58%,var(--outer) 100%)}
+.auth-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,251,235,.15) 0%,rgba(254,243,199,.7) 58%,#fffbeb 100%)}
 .auth-content{position:relative;z-index:1;width:min(420px,100%);margin-top:195px;text-align:center}
-.auth-brand-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--slate);margin-bottom:14px;box-shadow:0 6px 20px rgba(31,41,55,.08)}
+.auth-brand-pill{display:inline-flex;align-items:center;gap:8px;background:#fef3c7;border:1px solid #fde68a;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;color:#92400e;margin-bottom:14px;box-shadow:0 6px 20px rgba(245,158,11,.15)}
 .auth-title{font-size:31px;font-weight:700;letter-spacing:-.025em;margin:0 0 8px;color:var(--slate)}
 .auth-subtitle{font-size:13px;color:var(--muted);margin:0 auto 22px;max-width:320px;line-height:1.5}
-.auth-card{background:var(--shell);border:1px solid var(--line);border-radius:24px;padding:26px;width:100%;box-shadow:var(--shadow-shell);text-align:left}
+.auth-card{background:var(--shell);border:1px solid #fde68a;border-radius:24px;padding:26px;width:100%;box-shadow:var(--shadow-shell);text-align:left}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel);padding:4px;border-radius:12px;margin-bottom:16px;border:1px solid var(--line)}
 .auth-tabs button{border:0;background:transparent;padding:8px;border-radius:9px;font-size:12px;font-weight:700;color:var(--muted)}
-.auth-tabs button.active{background:var(--slate);color:#fff;box-shadow:0 4px 10px rgba(44,56,78,.18)}
+.auth-tabs button.active{background:linear-gradient(135deg,#facc15,#f59e0b);color:#0f172a;box-shadow:0 4px 12px rgba(245,158,11,.28)}
 .input-icon-wrap{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:0 12px;transition:border-color .15s ease}
-.input-icon-wrap:focus-within{border-color:var(--slate);background:#fff}
+.input-icon-wrap:focus-within{border-color:var(--gold);background:#fff}
 .input-icon-wrap svg{width:16px;height:16px;stroke:#64748b;fill:none;stroke-width:1.8;flex-shrink:0}
 .input-icon-wrap input{border:0!important;background:transparent!important;padding:11px 0!important;width:100%;font-size:13px;color:var(--ink);outline:none}
 .eye-btn{border:0;background:none;padding:4px;display:grid;place-items:center;color:#64748b}
-.btn-gradient{width:100%;border:0;border-radius:99px;padding:12px 18px;font-size:13px;font-weight:700;color:#fff;background:var(--slate);box-shadow:0 10px 24px rgba(44,56,78,.22);margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s ease}
-.btn-gradient:hover{background:#1f2937}
+.btn-gradient{width:100%;border:0;border-radius:99px;padding:12px 18px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(90deg,#1e3a8a 0%,#2563eb 60%,#d97706 100%);box-shadow:0 10px 24px rgba(30,58,138,.24);margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:filter .15s ease}
+.btn-gradient:hover{filter:brightness(1.06)}
 .auth-error{display:none;background:var(--pink-soft);color:var(--pink-ink);border-radius:11px;padding:10px 12px;font-size:12px;margin:10px 0}
 .auth-error.show{display:block}
 .auth-notice{display:none;background:#fff;color:#1e3a6d;border:1px solid #cddaf2;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.5;margin:10px 0}
@@ -74,8 +76,8 @@ button{cursor:pointer}
 .nav{display:grid;gap:6px}
 .nav button{border:0;background:transparent;color:#7b8698;text-align:left;padding:11px 16px;border-radius:99px;display:flex;align-items:center;gap:11px;font-size:13px;font-weight:600;transition:all .15s ease}
 .nav button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;flex-shrink:0}
-.nav button:hover{background:#f3f6fb;color:var(--slate)}
-.nav button.active{background:var(--slate);color:#fff;font-weight:650;box-shadow:0 8px 18px rgba(44,56,78,.2)}
+.nav button:hover{background:#fef9c3;color:var(--slate)}
+.nav button.active{background:linear-gradient(135deg,#facc15,#f59e0b);color:#0f172a;font-weight:700;box-shadow:0 8px 18px rgba(245,158,11,.28)}
 
 .side-promo{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
 .promo-bars{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:38px;margin-bottom:10px}
@@ -132,7 +134,7 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
 
 .legend-list{display:grid;gap:11px}
 .legend-item{display:flex;align-items:center;gap:9px}
-.legend-dot{width:9px;height:9px;border-radius:50%;background:var(--slate);flex-shrink:0}
+.legend-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex-shrink:0}
 .legend-dot.mid{background:#dc2626}
 .legend-dot.light{background:#f59e0b}
 .legend-item strong{display:block;font-size:14px;color:var(--slate);line-height:1.1}
@@ -140,9 +142,9 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
 
 /* 2x2 Mini Stat Grid */
 .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ice-card{background:var(--ice);border-radius:16px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;min-height:104px}
-.ice-card strong{font-size:21px;font-weight:800;color:var(--slate)}
-.ice-card span{font-size:11px;color:var(--muted);font-weight:600}
+.ice-card{background:linear-gradient(135deg,#fef3c7,#fde68a);border:1px solid #fcd34d;border-radius:16px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;min-height:104px}
+.ice-card strong{font-size:21px;font-weight:800;color:#0f172a}
+.ice-card span{font-size:11px;color:#92400e;font-weight:700}
 .spark{width:100%;height:34px;margin-top:6px}
 .more-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;text-align:center}
 .more-ico{width:32px;height:32px;border-radius:50%;background:var(--ice);color:var(--slate);display:grid;place-items:center;font-weight:800}
@@ -425,7 +427,7 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
               <div class="donut-wrap">
                 <svg width="132" height="132" viewBox="0 0 132 132">
                   <circle cx="66" cy="66" r="50" fill="none" stroke="#e2e8f0" stroke-width="14"/>
-                  <circle id="donutCompleted" cx="66" cy="66" r="50" fill="none" stroke="#2c384e" stroke-width="14" stroke-dasharray="0 314" transform="rotate(-90 66 66)"/>
+                  <circle id="donutCompleted" cx="66" cy="66" r="50" fill="none" stroke="#f59e0b" stroke-width="14" stroke-dasharray="0 314" transform="rotate(-90 66 66)"/>
                 </svg>
                 <div class="donut-center">
                   <strong id="progressSummary">0 / 0</strong>
