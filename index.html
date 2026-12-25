@@ -304,7 +304,7 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
           <div class="input-icon-wrap">
             <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             <input id="loginPassword" type="password" placeholder="••••••••" required>
-            <button type="button" class="eye-btn" onclick="togglePw('loginPassword')" aria-label="Toggle password visibility">
+            <button type="button" class="eye-btn" onclick="togglePw('loginPassword',this)" aria-label="Show password" title="Show password">
               <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
           </div>
@@ -316,7 +316,16 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
         <div class="field"><label>INDEX NUMBER</label><input id="regIndex" type="text" placeholder="e.g. BC/ITS/24/101" required></div>
         <div class="field"><label>LEVEL / PROGRAMME</label><input id="regLevel" type="text" placeholder="e.g. Level 300 · University" value="Level 300 · University"></div>
         <div class="field"><label>EMAIL</label><input id="regEmail" type="email" placeholder="e.g. student@university.edu" required></div>
-        <div class="field"><label>PASSWORD</label><input id="regPassword" type="password" placeholder="Minimum 6 characters" minlength="6" required></div>
+        <div class="field">
+          <label>PASSWORD</label>
+          <div class="input-icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="regPassword" type="password" placeholder="Minimum 6 characters" minlength="6" required>
+            <button type="button" class="eye-btn" onclick="togglePw('regPassword',this)" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
         <button class="btn-gradient" type="submit">Create Student Account →</button>
       </form>
     </div>
@@ -685,7 +694,18 @@ function saveLocalTasks(){localStorage.setItem(LOCAL_TASKS_KEY,JSON.stringify(ta
 
 function getUsers(){try{const u=JSON.parse(localStorage.getItem(USERS_KEY));if(Array.isArray(u)&&u.length)return u}catch{}const seed=[{name:'David Mensah',indexNo:'BC/ITS/24/267',level:'Level 300 · University',email:'david@university.edu',password:'1234'}];localStorage.setItem(USERS_KEY,JSON.stringify(seed));return seed}
 function escHtml(s){const d=document.createElement('div');d.textContent=s??'';return d.innerHTML}
-function togglePw(id){const el=document.getElementById(id);el.type=el.type==='password'?'text':'password'}
+function togglePw(id,btn){
+  const el=document.getElementById(id);
+  const show=el.type==='password';
+  el.type=show?'text':'password';
+  if(btn){
+    btn.setAttribute('aria-label',show?'Hide password':'Show password');
+    btn.title=show?'Hide password':'Show password';
+    btn.innerHTML=show
+      ?'<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a19.78 19.78 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 5c6.5 0 10 7 10 7a19.74 19.74 0 0 1-3.16 4.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m1 1 22 22"/></svg>'
+      :'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+  }
+}
 function setAuthError(msg){const el=document.getElementById('authError');el.textContent=msg||'';el.classList.toggle('show',Boolean(msg))}
 function setAuthNotice(email){
   pendingConfirmEmail=email||'';
